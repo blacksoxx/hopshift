@@ -121,7 +121,7 @@ jobs:
         working-directory: ui
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -155,7 +155,7 @@ jobs:
         run: |
           pip install --require-hashes -r requirements/dev.txt
           pip install --no-deps -e .
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
@@ -204,7 +204,7 @@ jobs:
           pip install --no-deps -e .
       - name: Python dependency audit (pip-audit)
         run: pip-audit --progress-spinner off --desc on || echo "::warning::pip-audit reported findings; review the log"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: UI dependency audit (npm audit)
@@ -230,7 +230,7 @@ jobs:
           exit-code: "1"
           # the SARIF upload must honour the severity filter, otherwise every finding lands in code scanning
           limit-severities-for-sarif: true
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: always() && github.event.repository.private == false   # code scanning is public-only on this plan
         with:
           sarif_file: trivy-fs.sarif
@@ -279,7 +279,7 @@ jobs:
           output: trivy-image.sarif
           exit-code: "0"
           limit-severities-for-sarif: true
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: always() && github.event.repository.private == false   # code scanning is public-only on this plan
         with:
           sarif_file: trivy-image.sarif
